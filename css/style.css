@@ -1,0 +1,510 @@
+/* ============ PROPUESTA 4 · FUSIÓN ============
+   Estructura de la web actual (5 páginas, nav compartida, hero-card)
+   + paleta oscura y tipografía de la propuesta 1 (Newsreader + IBM Plex Mono)
+   + bordes de 2 px y botones cuadrados de la propuesta 2.
+   Tema claro por defecto; el conmutador ◐ guarda la preferencia.
+*/
+
+/* ===== Tokens ===== */
+:root {
+  --paper: #FFFFFF;        /* fondo de página */
+  --surface: #FFFFFF;      /* tarjetas */
+  --ink: #16191D;          /* texto y bordes estructurales */
+  --muted: #5C6370;
+  --faint: #8B929C;
+  --rule: #E3E6EA;         /* filetes finos */
+  --accent: #1B3A5C;       /* azul archivo (enlaces, sombra de tarjetas) */
+  --accent-soft: #EEF2F7;
+  --max-w: 780px;
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --photo-filter: none;
+  --logo-filter: grayscale(1) contrast(1.1) opacity(.85);
+  --lente: #B45F0B;        /* ámbar: destaca sobre el gris y sobre el acento */
+}
+:root[data-theme="dark"] {
+  --paper: #101418;
+  --surface: #141920;
+  --ink: #E8EAED;
+  --muted: #9AA3AE;
+  --faint: #6F7883;
+  --rule: #2A313A;
+  --accent: #8FB3DA;
+  --accent-soft: #171E27;
+  --logo-filter: grayscale(1) invert(1) contrast(.85);
+  --lente: #F2B457;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--paper); }
+em { font-style: italic; }
+img { max-width: 100%; }
+
+/* Idioma */
+html[lang="es"] .en { display: none !important; }
+html[lang="en"] .es { display: none !important; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 2.4rem 0; }
+
+/* Etiquetas y botones (sistema de la propuesta 2, cuadrados, 2 px) */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); background: transparent;
+  border: 2px solid var(--ink); padding: .45rem .75rem;
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+/* ===== Nav ===== */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; height: 56px; gap: 1rem;
+}
+.nav-name { font-size: 1.2rem; font-weight: 500; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+.nav-links { display: flex; gap: .15rem; list-style: none; margin-left: auto; flex: none; }
+.nav-links a {
+  display: inline-block; font-size: .95rem; color: var(--muted);
+  padding: .2rem .42rem; transition: color .2s, background .2s;
+  white-space: nowrap;   /* un enlace partido en dos líneas rompe la barra */
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); background: var(--accent-soft); }
+.nav-ctl { display: flex; gap: .3rem; }
+.nav-ctl button { padding: .3rem .45rem; font-size: .68rem; }
+.nav-hamburger { display: none; background: none; border: 2px solid var(--ink); cursor: pointer; padding: 6px; margin-left: auto; }
+.nav-hamburger span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 3px 0; }
+
+@media (max-width: 780px) {   /* con tres botones la barra ya no cabe antes */
+  .nav-hamburger { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: 56px; left: 0; right: 0;
+    background: var(--paper); border-bottom: 2px solid var(--ink);
+    flex-direction: column; padding: 1rem 1.5rem; gap: .7rem; margin-left: 0;
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* ===== Encabezado de página =====
+   El color va en una placa que abraza el título, no en una banda a todo ancho.
+   La placa se desplaza a la izquierda justo lo que mide su relleno, de modo que
+   el texto queda alineado con el contenido de abajo. */
+.page-header { padding: 2.4rem 0 0; }
+.page-header.home { padding: 2.5rem 0 0; }
+
+.hero-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+.hero-photo {
+  width: 190px; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+  border: 2px solid var(--ink); filter: var(--photo-filter);
+}
+.hero-info { display: flex; flex-direction: column; gap: .35rem; }
+.hero-name { font-size: 2.3rem; font-weight: 300; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.hero-title { font-size: 1.2rem; font-style: italic; font-weight: 300; color: var(--muted); margin-top: .35rem; }
+.hero-affiliation { font-size: 1.05rem; color: var(--ink); }
+.hero-contact { font-family: var(--font-mono); font-size: .74rem; line-height: 1.8; color: var(--muted); margin-top: .7rem; }
+.hero-contact a { color: var(--muted); border-bottom: 1px solid var(--rule); }
+.hero-contact a:hover { color: var(--accent); border-color: var(--accent); }
+.hero-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.hero-links svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: .35rem; }
+
+@media (max-width: 640px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .hero-photo { width: 150px; }
+  .hero-name { font-size: 2rem; }
+}
+@media (min-width: 641px) { .hero-info { padding-top: .2rem; } }
+
+/* ===== Bio ===== */
+.bio-section { padding: 2rem 0 1rem; }
+.bio-box { border: 2px solid var(--ink); background: var(--surface); padding: 1.5rem 1.6rem; }
+.bio-text { font-size: 1.06rem; line-height: 1.62; }
+.bio-text + .bio-text { margin-top: 1rem; }
+.news-section { padding-top: 1.4rem; }
+
+/* ===== Títulos de sección ===== */
+.section-title, .page-title {
+  font-weight: 400; letter-spacing: -.015em; line-height: 1.15; text-wrap: balance;
+}
+.section-title { font-size: 1.5rem; margin-bottom: 1rem; }
+.page-title {
+  font-size: 2.3rem; font-weight: 300; margin: 0;
+  display: flex; align-items: center; gap: .55rem;
+}
+.page-title .icon { height: .58em; width: auto; flex: none; color: var(--faint); opacity: .55; }
+.page-title .icon .hi { fill: var(--accent); opacity: .5; }
+.page-subtitle { color: var(--muted); font-style: italic; font-size: 1.05rem; margin: .8rem 0 0; max-width: 60ch; }
+
+
+/* ===== Novedades ===== */
+.news-item { display: grid; grid-template-columns: 78px 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+.news-item:first-of-type { border-top: 0; padding-top: 0; }
+.news-date { font-family: var(--font-mono); font-size: .76rem; color: var(--faint); padding-top: .35rem; }
+.news-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink); border: 1px solid var(--ink); padding: .05rem .4rem; margin-right: .5rem; vertical-align: 2px;
+}
+.news-item a { border-bottom: 1px solid var(--accent); }
+.news-item a:hover { color: var(--accent); }
+
+/* ===== Publicaciones ===== */
+.pub-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+.pub-tab {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); background: transparent; border: 2px solid var(--ink); padding: .45rem .8rem; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.pub-tab:hover, .pub-tab.active { background: var(--ink); color: var(--paper); }
+.pub-section { display: none; }
+.pub-section.active { display: block; }
+
+.pub-item { display: grid; grid-template-columns: 78px 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.pub-item:first-child { border-top: 0; padding-top: 0; }
+.pub-year { font-family: var(--font-mono); font-size: .76rem; color: var(--faint); padding-top: .4rem; }
+.pub-info h4 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.pub-info .authors { font-size: .98rem; color: var(--muted); margin-top: .2rem; }
+.pub-info .journal { font-size: .98rem; color: var(--muted); }
+.pub-info .journal em { color: var(--ink); }
+.pub-link { display: inline-block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; margin-top: .35rem; color: var(--accent); }
+.pub-link:hover { color: var(--ink); }
+.pub-scholar-link { display: inline-block; margin-top: 1.6rem; }
+
+/* Libros */
+.books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.book-card {
+  display: block; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--ink); transition: transform .25s, box-shadow .25s;
+}
+a.book-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); color: var(--ink); }
+.book-cover-img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; border-bottom: 2px solid var(--ink); }
+.book-card h4 { font-size: .92rem; font-weight: 500; line-height: 1.28; padding: .75rem .85rem 0; text-wrap: balance; }
+.book-card .authors { font-size: .8rem; color: var(--muted); padding: .25rem .85rem 0; }
+.book-card .publisher { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .04em; color: var(--faint); padding: .25rem .85rem .8rem; }
+/* Portada tipográfica para los libros sin imagen de cubierta */
+.book-cover-text {
+  aspect-ratio: 2 / 3; border-bottom: 2px solid var(--ink); background: var(--accent-soft);
+  padding: 1rem .85rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem;
+}
+.book-cover-text b { font-family: var(--font-body); font-size: .95rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+.book-cover-text span { font-family: var(--font-mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 720px) { .books-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .books-grid { grid-template-columns: 1fr; max-width: 260px; margin-inline: auto; } }
+
+/* ===== Docencia ===== */
+.teaching-list { list-style: none; }
+.teaching-list li { display: grid; grid-template-columns: 78px 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.teaching-list li:first-child { border-top: 0; padding-top: 0; }
+.teaching-level { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding-top: .45rem; }
+.teaching-block { margin-top: 2.4rem; }
+.teaching-block:first-of-type { margin-top: 0; }
+.teaching-course { display: block; font-size: 1.12rem; font-weight: 500; line-height: 1.3; }
+.teaching-program { display: block; font-size: .98rem; color: var(--muted); margin-top: .15rem; }
+.thesis-title { display: block; font-style: italic; font-size: 1rem; color: var(--ink); margin-top: .1rem; }
+.thesis-now { display: block; font-size: .95rem; color: var(--muted); margin-top: .15rem; }
+.thesis-now b { font-weight: 500; color: var(--ink); }
+.thesis-link {
+  display: inline-block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent); margin-top: .35rem;
+}
+.thesis-link:hover { color: var(--ink); }
+.teaching-program a { border-bottom: 1px solid var(--rule); }
+.teaching-program a:hover { border-color: var(--accent); }
+
+.resource-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.3rem; align-items: start;
+  color: var(--ink); background: var(--surface);
+  border: 2px solid var(--ink); padding: 1.3rem 1.5rem;
+  transition: transform .25s, box-shadow .25s;
+}
+.card-icon { color: var(--muted); display: block; padding-top: .2rem; }
+.card-icon .card-glyph { width: 150px; height: auto; display: block; opacity: .9; }
+.card-icon .hi { fill: var(--accent); }
+@media (max-width: 560px) { .resource-card { grid-template-columns: 1fr; gap: .9rem; } .card-icon .card-glyph { width: 120px; } }
+.resource-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); color: var(--ink); }
+.resource-card h4 { font-size: 1.2rem; font-weight: 500; }
+.resource-card p { font-size: .98rem; color: var(--muted); margin-top: .35rem; max-width: 60ch; }
+.resource-arrow { display: inline-block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: .8rem; }
+
+/* ===== Datos ===== */
+.dataset-item {
+  border: 2px solid var(--ink); background: var(--surface); padding: 1.3rem 1.5rem; margin-bottom: 1rem;
+  transition: transform .25s, box-shadow .25s;
+}
+.dataset-item:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); }
+.dataset-item h4 { font-size: 1.2rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.dataset-item p { font-size: .98rem; color: var(--muted); margin-top: .4rem; max-width: 66ch; }
+.dataset-link { margin-top: .9rem; }
+
+/* ===== Footer ===== */
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.6rem 0 2.2rem; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-inner p { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.footer-ugr { height: 58px; width: auto; filter: var(--logo-filter); opacity: .85; }
+
+/* ===== Revelado ===== */
+.fade-in { opacity: 0; transform: translateY(8px); transition: opacity .55s ease, transform .55s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; transition: none; }
+  .flip-card-inner, .book-card, .resource-card, .dataset-item { transition: none; }
+}
+
+@media print {
+  nav, footer, .nav-ctl { display: none; }
+  body { background: #fff; color: #000; }
+  .page-header { padding: 0 0 1rem; }
+  .page-title .icon, .card-icon, .flip-map { display: none; }
+  .flip-card { aspect-ratio: auto; }
+  .flip-card-inner, .flip-card-front { position: static; transform: none; }
+  .flip-card-back { display: none; }
+  a { color: #000; }
+}
+
+/* ============================================================
+   MODO ARCADE — piel opcional, estilo recreativa de los 90.
+   Se activa con el botón 8BIT y se guarda en localStorage. Solo
+   redefine tokens y tipografía: la estructura no cambia.
+   Las fuentes se cargan solo si se activa (ver js/main.js).
+   ============================================================ */
+:root[data-skin="arcade"] {
+  --paper: #0A0A14;
+  --surface: #12122A;
+  --ink: #E8F6FF;
+  --muted: #6EE7FF;
+  --faint: #4A7FA8;
+  --rule: #23234A;
+  --accent: #FF2E88;
+  --accent-soft: #26082A;
+  --logo-filter: grayscale(1) invert(1) contrast(.9);
+  --photo-filter: contrast(1.15) saturate(0);
+  --font-body: 'VT323', 'Courier New', monospace;
+  --font-mono: 'VT323', 'Courier New', monospace;
+}
+:root[data-skin="arcade"] body { font-size: 21px; line-height: 1.45; }
+
+/* La tipografía de píxeles solo en el cromo: en texto largo es ilegible */
+:root[data-skin="arcade"] .nav-name { font-family: 'Press Start 2P', monospace; font-size: .72rem; }
+:root[data-skin="arcade"] .hero-name { font-family: 'Press Start 2P', monospace; font-size: 1.4rem; line-height: 1.35; }
+:root[data-skin="arcade"] .page-title { font-family: 'Press Start 2P', monospace; font-size: 1.25rem; line-height: 1.4; }
+:root[data-skin="arcade"] .btn,
+:root[data-skin="arcade"] .pub-tab { font-family: 'Press Start 2P', monospace; font-size: .5rem; padding: .5rem .7rem; }
+:root[data-skin="arcade"] .nav-ctl .btn { padding: .4rem .5rem; }
+:root[data-skin="arcade"] .nav-links a { white-space: nowrap; font-size: .95rem; }
+:root[data-skin="arcade"] .nav-links { gap: .3rem; }
+@media (max-width: 900px) { :root[data-skin="arcade"] .nav-name { font-size: .6rem; } }
+:root[data-skin="arcade"] .section-title { font-family: 'Press Start 2P', monospace; font-size: .8rem; }
+:root[data-skin="arcade"] .news-tag { font-size: .8rem; }
+:root[data-skin="arcade"] .hero-title,
+:root[data-skin="arcade"] .page-subtitle,
+:root[data-skin="arcade"] .flip-tag,
+:root[data-skin="arcade"] .thesis-title { font-style: normal; }
+
+/* Brillo de tubo y líneas de barrido */
+:root[data-skin="arcade"] .hero-name,
+:root[data-skin="arcade"] .page-title,
+:root[data-skin="arcade"] .section-title { text-shadow: 0 0 10px rgba(110, 231, 255, .45); }
+:root[data-skin="arcade"] .nav-links a.active { box-shadow: 0 0 12px rgba(255, 46, 136, .5); }
+:root[data-skin="arcade"] body::after {
+  content: ''; position: fixed; inset: 0; z-index: 900; pointer-events: none;
+  background: repeating-linear-gradient(rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+:root[data-skin="arcade"] .footer-inner::after {
+  content: 'INSERT COIN'; font-family: 'Press Start 2P', monospace; font-size: .55rem;
+  color: var(--accent); animation: parpadeo 1.1s steps(1) infinite;
+}
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="arcade"] .footer-inner::after { animation: none; }
+}
+@media print { :root[data-skin="arcade"] body::after { display: none; } }
+
+/* Con tres botones la barra va justa en móvil: se aprieta el espaciado */
+@media (max-width: 780px) {
+  .nav-inner { gap: .7rem; }
+  .nav-ctl { gap: .3rem; }
+  .nav-ctl .btn { padding: .3rem .45rem; letter-spacing: .03em; }
+  :root[data-skin="arcade"] .nav-name { font-size: .55rem; }
+  :root[data-skin="arcade"] .nav-ctl .btn { font-size: .42rem; padding: .35rem .4rem; }
+}
+
+/* ===== Linterna: los puntos se encienden al paso del cursor ===== */
+.lente { fill: var(--lente); opacity: 0; transition: opacity .2s ease; }
+.flip-card:hover .lente,
+.resource-card:hover .lente { opacity: 1; }
+@media (hover: none) { .lente { display: none; } }
+
+/* ===== Arcade: más color ===== */
+:root[data-skin="arcade"] { --faint: #7CFF6B; }          /* verde fósforo en lo secundario */
+:root[data-skin="arcade"] { --lente: #FFE45E; }
+:root[data-skin="arcade"] a:hover { color: var(--accent); }
+:root[data-skin="arcade"] .news-tag { color: var(--accent); border-color: var(--accent); }
+:root[data-skin="arcade"] .btn:hover,
+:root[data-skin="arcade"] .pub-tab:hover,
+:root[data-skin="arcade"] .pub-tab.active { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+:root[data-skin="arcade"] .flip-card-front { box-shadow: inset 0 0 26px rgba(110, 231, 255, .12); }
+:root[data-skin="arcade"] a.book-card:hover,
+:root[data-skin="arcade"] .dataset-item:hover,
+:root[data-skin="arcade"] .resource-card:hover { box-shadow: 6px 6px 0 var(--accent), 0 0 22px rgba(255, 46, 136, .35); }
+:root[data-skin="arcade"] .hero-photo { border-color: var(--muted); }
+
+
+
+/* Aviso de los recursos docentes */
+.nota-recursos { font-size: .98rem; color: var(--muted); margin: -.2rem 0 1rem; max-width: 66ch; }
+
+/* Recursos docentes: las tarjetas necesitan aire entre ellas */
+.teaching-block.resources .resource-card + .resource-card { margin-top: 1rem; }
+
+
+/* El botón de piel avisa de a dónde te lleva, y en arcade no va en negro */
+:root[data-skin="arcade"] #skinToggle { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+:root[data-skin="arcade"] #skinToggle:hover { background: var(--muted); border-color: var(--muted); color: var(--paper); }
+
+
+/* Las dos tarjetas de recursos docentes miden lo mismo aunque el texto varíe */
+.teaching-block.resources { display: grid; gap: 1rem; }
+.teaching-block.resources .section-title, .teaching-block.resources .nota-recursos { grid-column: 1 / -1; }
+@media (min-width: 780px) {
+  .teaching-block.resources { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .teaching-block.resources .resource-card { grid-template-columns: 1fr; height: 100%; }
+  .teaching-block.resources .resource-card + .resource-card { margin-top: 0; }
+  .teaching-block.resources .card-icon .card-glyph { width: 110px; }
+}
+
+/* Entrada de IA Lab: texto corriente, sin recuadro */
+.entrada { font-size: 1.05rem; line-height: 1.62; color: var(--muted); max-width: 68ch; margin-bottom: 1.8rem; }
+
+/* Datasets en rejilla: todas las fichas miden lo mismo */
+.datasets { display: grid; gap: 1rem; }
+.datasets .dataset-item { margin-bottom: 0; display: flex; flex-direction: column; min-height: 190px; }
+.datasets .dataset-item p { flex: 1 1 auto; max-width: none; }
+.datasets .dataset-link { align-self: flex-start; }
+
+/* ============================================================
+   TARJETAS DE VISORES (Data Explorers e IA Lab)
+   Una sola anatomía para todas: el rótulo va siempre arriba a la izquierda,
+   con el mismo cuerpo, y el gráfico ocupa el resto del recuadro, abajo y a la
+   derecha. Tres familias de gráfico: mapas de puntos, fotos tramadas (la trama
+   se desvanece bajo el rótulo para que el nombre se lea) y dibujos a línea que
+   se trazan solos al pasar el cursor.
+   ============================================================ */
+.explorers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.flip-card { perspective: 900px; aspect-ratio: 1.14; cursor: pointer; display: block; color: var(--ink); }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform .55s; transition-delay: 0s; transform-style: preserve-3d; }
+/* El giro espera a que dé tiempo a ver el efecto: la linterna o el dibujo */
+.flip-card:hover .flip-card-inner { transition-delay: .6s; }
+.flip-card:has(.trama):hover .flip-card-inner { transition-delay: 1.3s; }
+.flip-card:has(.autodibujo):hover .flip-card-inner { transition-delay: 2.6s; }
+.flip-card:hover .flip-card-inner, .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 2px solid var(--ink);
+}
+.flip-card-front { background: var(--surface); overflow: hidden; }
+.flip-card-back {
+  background: var(--ink); color: var(--paper); transform: rotateY(180deg);
+  padding: 1.4rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+}
+.flip-card-back p { font-size: 1.12rem; line-height: 1.45; }
+.flip-link { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--paper); border-bottom: 1px solid var(--paper); align-self: flex-start; }
+
+/* Rótulo: mismo sitio y mismo cuerpo en todas las tarjetas */
+.flip-text { position: absolute; left: 0; top: 0; z-index: 2; padding: 1.25rem 1.4rem 1rem; max-width: 80%; }
+.flip-card-front h3 { font-size: 1.5rem; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; max-width: 19ch; }
+.flip-tag { display: block; font-style: italic; font-size: 1rem; line-height: 1.35; color: var(--muted); margin-top: .4rem; max-width: 28ch; }
+
+/* Gráfico: el hueco que deja el rótulo, pegado abajo y a la derecha */
+.flip-map { position: absolute; inset: 0; z-index: 1; padding: 7.4rem 1.3rem 1.3rem 1.3rem; display: flex; align-items: flex-end; justify-content: flex-end; }
+.flip-map .map { height: 100%; width: auto; max-width: 100%; color: var(--faint); opacity: .95; }
+.flip-map .map.wide { height: auto; width: 100%; max-height: 100%; }
+.flip-map .map:not(.draw) .hi { fill: var(--accent); }
+.map .marca { fill: var(--accent); }        /* una localidad dentro del mapa */
+
+/* Foto tramada: el lienzo cubre la tarjeta y lleva su crédito */
+.flip-card-front .trama { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+.credito {
+  position: absolute; right: 0; bottom: 0; z-index: 2; font-family: var(--font-mono);
+  font-size: .54rem; letter-spacing: .05em; text-transform: uppercase; color: var(--faint);
+  background: var(--surface); padding: .18rem .4rem; max-width: 80%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Dibujos a línea: trazo, no relleno; los puntos de acento sí van rellenos.
+   Dos copias: la tenue (fantasma) se ve siempre; la viva se traza al pasar el
+   cursor o, sin ratón, al entrar en pantalla (clase .trazada, js/main.js). */
+.map.draw path { fill: none; stroke: currentColor; }
+.map.draw circle { fill: currentColor; stroke: none; }
+.map.draw .hi { stroke: var(--accent); }
+.map.draw circle.hi, .map.draw .dotm { fill: var(--accent); }
+.map.draw .lente { display: none; }
+.autodibujo { position: relative; display: block; width: 100%; height: 100%; }
+.autodibujo .map.draw { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--muted); }
+.autodibujo .fantasma { opacity: .36; }
+.autodibujo .viva { opacity: 0; transition: opacity .3s; }
+.autodibujo .viva path { stroke-dashoffset: var(--largo, 0); transition: stroke-dashoffset .3s ease; }
+.autodibujo .viva circle { opacity: 0; transition: opacity .3s; }
+.flip-card:hover .autodibujo .viva, .autodibujo.trazada .viva { opacity: 1; }
+.flip-card:hover .autodibujo .viva path, .autodibujo.trazada .viva path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease var(--d, 0ms); }
+.flip-card:hover .autodibujo .viva circle, .autodibujo.trazada .viva circle { opacity: 1; transition: opacity .3s ease var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .autodibujo .viva, .autodibujo .viva path, .autodibujo .viva circle { transition: none !important; }
+}
+
+/* IA Lab: las mismas tarjetas, sin giro, con el resumen debajo */
+.lab-grid { align-items: start; }
+.lab-item { display: flex; flex-direction: column; gap: .8rem; }
+.flip-card.fija { cursor: default; }
+a.flip-card.fija { cursor: pointer; }
+.flip-card.fija .flip-card-inner { transform: none !important; transition: none; }
+.flip-card.fija .flip-card-front { transition: transform .25s, box-shadow .25s; }
+a.flip-card.fija:hover .flip-card-front { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); }
+.lab-go {
+  position: absolute; right: 0; top: 0; z-index: 3; font-family: var(--font-mono); font-size: .68rem;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--surface);
+  padding: .5rem .9rem .5rem 1rem; white-space: nowrap;
+}
+div.flip-card.fija .lab-go { color: var(--muted); }
+.flip-card.fija .flip-text { max-width: none; padding-right: 8.5rem; }   /* deja sitio al rótulo de la esquina */
+.lab-info p { font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.lab-mas {
+  align-self: flex-start; margin-top: .55rem; font-family: var(--font-mono); font-size: .7rem;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+  background: none; border: 0; padding: 0; cursor: pointer; border-bottom: 1px solid var(--accent);
+}
+.lab-mas:hover { color: var(--ink); border-color: var(--ink); }
+dialog.ficha {
+  border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+  max-width: 46rem; width: calc(100% - 2rem); padding: 1.8rem 2rem 1.6rem;
+}
+dialog.ficha::backdrop { background: rgba(0, 0, 0, .55); }
+dialog.ficha h3 { font-size: 1.6rem; font-weight: 500; line-height: 1.15; margin-bottom: .8rem; }
+dialog.ficha p { font-size: 1.05rem; line-height: 1.62; color: var(--muted); }
+dialog.ficha .cerrar { margin-top: 1.4rem; }
+
+@media (max-width: 560px) {
+  .explorers-grid { grid-template-columns: 1fr; }
+  .flip-card { aspect-ratio: 1.25; }
+  .flip-card-front h3 { font-size: 1.45rem; }
+  .flip-tag { font-size: .96rem; }
+}
