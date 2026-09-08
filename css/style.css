@@ -21,6 +21,7 @@
   --photo-filter: none;
   --logo-filter: grayscale(1) contrast(1.1) opacity(.85);
   --lente: #B45F0B;        /* ámbar: destaca sobre el gris y sobre el acento */
+  --club: #C8102E;         /* rojo del Covirán: la cancha va en rojo, negro y blanco */
 }
 :root[data-theme="dark"] {
   --paper: #101418;
@@ -33,6 +34,7 @@
   --accent-soft: #171E27;
   --logo-filter: grayscale(1) invert(1) contrast(.85);
   --lente: #F2B457;
+  --club: #F04A5C;         /* el rojo sube de luz para contrastar sobre el fondo oscuro */
 }
 
 /* ===== Base ===== */
@@ -356,7 +358,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.6rem 0 
 
 /* ===== Arcade: más color ===== */
 :root[data-skin="arcade"] { --faint: #7CFF6B; }          /* verde fósforo en lo secundario */
-:root[data-skin="arcade"] { --lente: #FFE45E; }
+:root[data-skin="arcade"] { --lente: #FFE45E; --club: #FF3B4B; }
 :root[data-skin="arcade"] a:hover { color: var(--accent); }
 :root[data-skin="arcade"] .news-tag { color: var(--accent); border-color: var(--accent); }
 :root[data-skin="arcade"] .btn:hover,
@@ -457,9 +459,14 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.6rem 0 
 .map.draw circle { fill: currentColor; stroke: none; }
 .map.draw .hi { stroke: var(--accent); }
 .map.draw circle.hi, .map.draw .dotm { fill: var(--accent); }
+/* Covirán: la cancha va en los colores del club. La copia viva se traza en tinta
+   (negro en claro, blanco en oscuro) y rojo; la tenue insinúa ya el rojo. */
+.map.draw.cancha .club { stroke: var(--club); }
+.map.draw.cancha circle.club { fill: var(--club); }
 .map.draw .lente { display: none; }
 .autodibujo { position: relative; display: block; width: 100%; height: 100%; }
 .autodibujo .map.draw { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--muted); }
+.autodibujo .viva.cancha { color: var(--ink); }
 .autodibujo .fantasma { opacity: .36; }
 .autodibujo .viva { opacity: 0; transition: opacity .3s; }
 .autodibujo .viva path { stroke-dashoffset: var(--largo, 0); transition: stroke-dashoffset .3s ease; }
