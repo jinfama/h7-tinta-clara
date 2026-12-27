@@ -1,87 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bases de datos de acceso abierto sobre emisiones, flujos de materiales y agricultura, publicadas en Zenodo.">
-  <title>Datos · Juan Infante-Amate</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101418'/><rect x='2' y='2' width='28' height='28' fill='none' stroke='%23E8EAED' stroke-width='2'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='19' fill='%23E8EAED'>J</text></svg>">
-  <script>try{var d=document.documentElement;if(localStorage.getItem('theme')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('skin')==='arcade'){d.setAttribute('data-skin','arcade');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap';document.head.appendChild(l);}}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos · Juan Infante-Amate</title>
+<meta name="description" content="Bases de datos y código de los proyectos de investigación de Juan Infante-Amate, en GitHub y Zenodo.">
+<meta name="claude:search" content="Bases de datos y código de los proyectos de investigación de Juan Infante-Amate, en GitHub y Zenodo.">
+<meta property="og:title" content="Datos · Juan Infante-Amate">
+<meta property="og:description" content="Bases de datos y código de los proyectos de investigación de Juan Infante-Amate, en GitHub y Zenodo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23000'/%3E%3C/svg%3E">
+<script>try{var d=document.documentElement,l=localStorage.getItem('lang'),m=localStorage.getItem('viva-tema');if(l==='en'||l==='es')d.lang=l;d.dataset.theme=m==='dark'||m==='light'?m:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(localStorage.getItem('estilo')==='bits')d.dataset.estilo='bits'}catch(x){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/minima.css?v=20261227g">
+<link rel="stylesheet" href="css/bits.css?v=20261227g">
 </head>
 <body>
+<a class="saltar" href="#contenido"><span class="es">Ir al contenido</span><span class="en">Skip to content</span></a>
+<header class="barra"><div class="caja">
+<a class="marca" href="index.html">Juan Infante-Amate</a>
+<nav aria-label="Secciones"><ul class="menu" id="menu"><li><a href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a></li><li><a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a></li><li><a href="exploradores.html">Data Explorers</a></li><li><a href="datos.html" aria-current=page><span class="es">Datos</span><span class="en">Datasets</span></a></li><li><a href="proyectos.html"><span class="es">IA Lab</span><span class="en">AI Lab</span></a></li></ul></nav>
+<div class="mandos">
+<button class="mando" id="langBtn" type="button">EN</button>
+<button class="mando" id="temaBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<button class="mando" id="bitsBtn" type="button" aria-pressed="false"><svg viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM8 0h1v1h-1zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z" fill="currentColor"/></svg></button>
+<button class="mando" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+</div></header>
+<main id="contenido">
+<div class="cab"><div class="caja"><h1><span class="es">Datos</span><span class="en">Datasets</span></h1>
+<p class="es">En gris, lo que todavía no está en abierto.</p>
+<p class="en">In grey, what is not open yet.</p>
+</div></div>
+<section><div class="caja"><h2><span class="es">Por proyecto</span><span class="en">By project</span></h2><ul class="filas bases">
+<li><div class="que"><span class="titulo"><span class="es">Emisiones y desarrollo</span><span class="en">Emissions and development</span></span><span class="sub"><span class="es">Emisiones de gases de efecto invernadero por país, gas y sector, con PIB y desarrollo humano.</span><span class="en">Greenhouse gas emissions by country, gas and sector, with GDP and human development.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/che/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Combustibles fósiles</span><span class="en">Fossil fuels</span></span><span class="sub"><span class="es">Carbón, petróleo y gas por país y año.</span><span class="en">Coal, oil and gas by country and year.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/r8-cerro-alto/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Minerales</span><span class="en">Minerals</span></span><span class="sub"><span class="es">Extracción, comercio y consumo aparente de minerales metálicos y no metálicos, por país y año.</span><span class="en">Extraction, trade and apparent consumption of metallic and non-metallic minerals, by country and year.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/r8-cerro-alto/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Agricultura mundial</span><span class="en">World agriculture</span></span><span class="sub"><span class="es">Cultivos, ganadería, usos del suelo y comercio por país, para el proyecto ERC <em>Who Has Eaten the Planet?</em></span><span class="en">Crops, livestock, land use and trade by country, for the ERC project <em>Who Has Eaten the Planet?</em></span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Trabajo en la agricultura</span><span class="en">Agricultural labour</span></span><span class="sub"><span class="es">Empleo, horas y condiciones de trabajo en el campo.</span><span class="en">Employment, hours and working conditions in farming.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/n6-cuerda-roja/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Agricultura de América Latina</span><span class="en">Agriculture in Latin America</span></span><span class="sub"><span class="es">Cultivos, comercio, ganadería y usos del suelo.</span><span class="en">Crops, trade, livestock and land use.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/q7-ladera-solar/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Contabilidad ambiental de España</span><span class="en">Environmental accounts of Spain</span></span><span class="sub"><span class="es">Flujos de materiales, energía y emisiones de la economía española.</span><span class="en">Material flows, energy and emissions of the Spanish economy.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/k5-lienzo-seco/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+<li><div class="que"><span class="titulo"><span class="es">Andalucía histórica</span><span class="en">Historical Andalusia</span></span><span class="sub"><span class="es">Población, agricultura, economía y territorio, municipio a municipio.</span><span class="en">Population, agriculture, economy and territory, municipality by municipality.</span></span><span class="sub lados"><span class="pronto">GitHub</span><span class="pronto">Zenodo</span><a href="https://jinfama.github.io/h5-loma-clara/" target="_blank" rel="noopener"><span class="es">Visor</span><span class="en">Viewer</span></a></span></div></li>
+</ul></div></section>
+<section><div class="caja"><h2><span class="es">De artículos publicados</span><span class="en">From published articles</span></h2><ul class="filas bases">
+<li><div class="que"><span class="titulo">Green growth in the mirror of history</span><span class="sub"><span class="es">Datos y código. <em>Nature Communications</em>, 2025.</span><span class="en">Data and code. <em>Nature Communications</em>, 2025.</span></span><span class="sub lados"><a href="https://doi.org/10.5281/zenodo.13944278" target="_blank" rel="noopener">Zenodo</a><a href="https://doi.org/10.1038/s41467-025-58777-4" target="_blank" rel="noopener"><span class="es">Artículo</span><span class="en">Article</span></a></span></div></li>
+<li><div class="que"><span class="titulo">From woodfuel to industrial wood</span><span class="sub"><span class="es">Datos sobre la madera en España. <em>Ecological Economics</em>, 2022.</span><span class="en">Data on wood in Spain. <em>Ecological Economics</em>, 2022.</span></span><span class="sub lados"><a href="https://doi.org/10.5281/zenodo.11401924" target="_blank" rel="noopener">Zenodo</a><a href="https://doi.org/10.1016/j.ecolecon.2022.107548" target="_blank" rel="noopener"><span class="es">Artículo</span><span class="en">Article</span></a></span></div></li>
+</ul></div></section>
 
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-name">Juan Infante-Amate</a>
-    <button class="nav-hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a></li>
-      <li><a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a></li>
-      <li><a href="exploradores.html">Data Explorers</a></li>
-      <li><a href="datos.html" class="active"><span class="es">Datos</span><span class="en">Datasets</span></a></li>
-      <li><a href="proyectos.html">IA Lab</a></li>
-    </ul>
-    <div class="nav-ctl">
-      <button class="btn" id="langToggle" aria-label="Cambiar idioma">ES</button>
-      <button class="btn" id="themeToggle" aria-label="Cambiar tema">◐</button>
-      <button class="btn" id="skinToggle" aria-label="Modo arcade" title="Modo arcade">8BIT</button>
-    </div>
-  </div>
-</nav>
-
-<header class="page-header">
-  <div class="container">
-    <h1 class="page-title"><svg class="icon" viewBox="0 0 110 70" fill="currentColor" aria-hidden="true"><g id="p8"><g><circle cx="65.0" cy="25.0" r="3.6"/><circle cx="75.0" cy="25.0" r="3.6"/><circle cx="35.0" cy="35.0" r="3.6"/><circle cx="45.0" cy="35.0" r="3.6"/><circle cx="65.0" cy="35.0" r="3.6"/><circle cx="75.0" cy="35.0" r="3.6"/><circle cx="35.0" cy="45.0" r="3.6"/><circle cx="45.0" cy="45.0" r="3.6"/><circle cx="65.0" cy="45.0" r="3.6"/><circle cx="75.0" cy="45.0" r="3.6"/><circle cx="5.0" cy="55.0" r="3.6"/><circle cx="15.0" cy="55.0" r="3.6"/><circle cx="35.0" cy="55.0" r="3.6"/><circle cx="45.0" cy="55.0" r="3.6"/><circle cx="65.0" cy="55.0" r="3.6"/><circle cx="75.0" cy="55.0" r="3.6"/><circle cx="5.0" cy="65.0" r="3.6"/><circle cx="15.0" cy="65.0" r="3.6"/><circle cx="35.0" cy="65.0" r="3.6"/><circle cx="45.0" cy="65.0" r="3.6"/><circle cx="65.0" cy="65.0" r="3.6"/><circle cx="75.0" cy="65.0" r="3.6"/></g><g class="hi"><circle cx="95.0" cy="5.0" r="3.6"/><circle cx="105.0" cy="5.0" r="3.6"/><circle cx="95.0" cy="15.0" r="3.6"/><circle cx="105.0" cy="15.0" r="3.6"/><circle cx="95.0" cy="25.0" r="3.6"/><circle cx="105.0" cy="25.0" r="3.6"/><circle cx="95.0" cy="35.0" r="3.6"/><circle cx="105.0" cy="35.0" r="3.6"/><circle cx="95.0" cy="45.0" r="3.6"/><circle cx="105.0" cy="45.0" r="3.6"/><circle cx="95.0" cy="55.0" r="3.6"/><circle cx="105.0" cy="55.0" r="3.6"/><circle cx="95.0" cy="65.0" r="3.6"/><circle cx="105.0" cy="65.0" r="3.6"/></g></g></svg><span><span class="es">Datos</span><span class="en">Datasets</span></span></h1>
-    <p class="page-subtitle es">Bases de datos de acceso abierto derivadas de mis proyectos de investigación.</p>
-    <p class="page-subtitle en">Open-access databases from my research projects.</p>
-  </div>
-</header>
-
-<section>
-  <div class="container">
-
-    <div class="datasets"><div class="dataset-item">
-      <h4>Global GHG Emissions Database (1820–2050)</h4>
-      <p class="es">Emisiones de gases de efecto invernadero por país y sector desde 1820 con proyecciones hasta 2050.</p>
-      <p class="en">Greenhouse gas emissions by country and sector from 1820 with projections to 2050.</p>
-      <a href="#" class="btn dataset-link" target="_blank">Zenodo →</a>
-    </div>
-
-    <div class="dataset-item">
-      <h4>CAHE — Contabilidad Ambiental Histórica de España (1860–2020)</h4>
-      <p class="es">Flujos de materiales, consumo energético y emisiones de la economía española, por sector y recurso.</p>
-      <p class="en">Material flows, energy consumption and emissions of the Spanish economy, by sector and resource.</p>
-      <a href="#" class="btn dataset-link" target="_blank">Zenodo →</a>
-    </div>
-
-    <div class="dataset-item">
-      <h4>AgroLatam — Latin America Agricultural &amp; Trade Database (1821–2026)</h4>
-      <p class="es">Producción agraria, comercio, uso del suelo, ganadería y empleo en 21 países, con datos subnacionales y comercio bilateral desde 1850.</p>
-      <p class="en">Agricultural production, trade, land use, livestock and employment across 21 countries, with subnational data and bilateral trade since 1850.</p>
-      <a href="#" class="btn dataset-link" target="_blank">Zenodo →</a>
-    </div>
-
-    <div class="dataset-item">
-      <h4>Spanish Agriculture Biophysical Accounts (1900–2008)</h4>
-      <p class="es">Biomasa, energía, nutrientes y uso del suelo del sector agrario español, del libro <em>The Social Metabolism of Spanish Agriculture</em>.</p>
-      <p class="en">Biomass, energy, nutrients and land use of the Spanish agricultural sector, from <em>The Social Metabolism of Spanish Agriculture</em>.</p>
-      <a href="#" class="btn dataset-link" target="_blank">Zenodo →</a>
-    </div></div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="footer-inner"><a href="https://www.ugr.es" target="_blank" rel="noopener"><img src="img/ugr-mark.png" alt="Universidad de Granada" class="footer-ugr"></a><p>© 2026 Juan Infante-Amate · Universidad de Granada</p></div>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
-<script src="js/trama.js"></script>
+</main>
+<footer><div class="caja"><p>© 2026 Juan Infante-Amate</p><a href="https://www.ugr.es" target="_blank" rel="noopener"><span class="es">Universidad de Granada</span><span class="en">University of Granada</span></a></div></footer>
+<script src="js/minima.js?v=20261227g" data-bits="js/bits.js?v=20261227g"></script>
 </body>
 </html>

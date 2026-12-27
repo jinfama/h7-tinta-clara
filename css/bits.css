@@ -1,0 +1,80 @@
+/* Modo de 8 bits. Solo actúa con <html data-estilo="bits">; lo enciende el marciano de la barra (js/minima.js).
+   De noche, recreativa de neón; de día, cartucho claro. Los colores vienen de la versión 5. */
+:root[data-estilo='bits'] {
+  --fondo: #f3f0dc; --tinta: #1b1b45; --suave: #3a3f9c; --linea: #d8d4b4; --enlace: #d00f66;
+  --sol: #d97800; --verde: #1e8e3e; --caja: #fffdf2; --barrido: rgba(27, 27, 69, .05);
+  --serif: 'Press Start 2P', monospace;
+  --sans: 'VT323', monospace;
+}
+:root[data-estilo='bits'][data-theme='dark'] {
+  --fondo: #0a0a14; --tinta: #e8f6ff; --suave: #6ee7ff; --linea: #23234a; --enlace: #ff4f9b;
+  --sol: #ffe45e; --verde: #7cff6b; --caja: #12122a; --barrido: rgba(0, 0, 0, .2);
+}
+#campo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+[data-estilo='bits'] :is(body, h1, h2, h3, .marca, .menu, .mando, .cargo, .lados, .cuando, .filas .titulo) { font-weight: 400; }
+[data-estilo='bits'] body { font-size: 1.36rem; line-height: 1.36; background: transparent; -webkit-font-smoothing: none; }
+html[data-estilo='bits'] { background: var(--fondo); }
+[data-estilo='bits'] body::after {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: repeating-linear-gradient(var(--barrido) 0 1px, transparent 1px 3px);
+}
+[data-estilo='bits'] em { font-style: normal; }
+[data-estilo='bits'] ::selection { background: var(--enlace); color: var(--fondo); }
+
+/* La letra de recreativa solo en títulos y botones: en texto largo no se lee */
+[data-estilo='bits'] h1 { font-size: clamp(1.25rem, 3.4vw, 1.9rem); line-height: 1.5; letter-spacing: 0; text-shadow: 3px 3px 0 color-mix(in srgb, var(--enlace) 45%, transparent); }
+[data-estilo='bits'] h2 { font-size: 1.05rem; line-height: 1.6; color: var(--suave); }
+[data-estilo='bits'] h3 { font-size: .86rem; line-height: 1.6; }
+[data-estilo='bits'] .marca { font-size: .78rem; }
+[data-estilo='bits'] .filas .titulo { font: 400 1.5rem/1.2 var(--sans); }
+[data-estilo='bits'] .filas .sub, [data-estilo='bits'] .menu, [data-estilo='bits'] footer { font-size: 1.24rem; }
+[data-estilo='bits'] .filas .sub, [data-estilo='bits'] .filas .cuando { line-height: 1.26; }
+[data-estilo='bits'] .filas .cuando { color: var(--verde); }
+[data-estilo='bits'] .filas b, [data-estilo='bits'] .filas .sub b { font-weight: 400; color: var(--sol); }
+[data-estilo='bits'] .barra .caja { border-bottom: 3px solid var(--tinta); }
+[data-estilo='bits'] .menu { gap: 4px 18px; }
+[data-estilo='bits'] .menu a[aria-current] { color: var(--enlace); text-decoration: none; }
+[data-estilo='bits'] .menu a[aria-current]::before { content: '▶'; font-size: .7em; margin-right: 5px; }
+[data-estilo='bits'] .mando { font-size: 1.24rem; }
+[data-estilo='bits'] #bitsBtn { color: var(--enlace); }
+
+/* Botones de recreativa */
+[data-estilo='bits'] .portada .lados, [data-estilo='bits'] .cab .lados { gap: 14px; }
+[data-estilo='bits'] .portada .lados > *, [data-estilo='bits'] .cab .lados > *, [data-estilo='bits'] .proyecto .lados > *, [data-estilo='bits'] .vistas button {
+  font: 400 .64rem/1 var(--serif); color: var(--tinta); text-decoration: none; padding: 12px; background: var(--caja);
+  border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--enlace);
+}
+[data-estilo='bits'] .vistas { gap: 14px; margin-bottom: 26px; }
+[data-estilo='bits'] .portada .lados > *:hover, [data-estilo='bits'] .cab .lados > *:hover, [data-estilo='bits'] .proyecto .lados > *:hover,
+[data-estilo='bits'] .vistas button:hover, [data-estilo='bits'] .vistas button[aria-pressed='true'] { background: var(--enlace); color: var(--fondo); border-color: var(--enlace); box-shadow: 4px 4px 0 var(--sol); }
+[data-estilo='bits'] .portada .lados > *:active, [data-estilo='bits'] .cab .lados > *:active, [data-estilo='bits'] .vistas button:active { transform: translate(4px, 4px); box-shadow: none; }
+
+/* Portada */
+[data-estilo='bits'] .portada { grid-template-columns: 320px minmax(0, 1fr); }
+[data-estilo='bits'] .portada h1 { font-size: 1.4rem; }
+[data-estilo='bits'] .portada .cargo { font-size: 1.6rem; line-height: 1.3; color: var(--suave); }
+[data-estilo='bits'] .portada .contacto { font-size: 1.24rem; line-height: 1.3; }
+
+[data-estilo='bits'] .foto { border-radius: 0; border: 3px solid var(--tinta); box-shadow: 7px 7px 0 var(--linea); }
+[data-estilo='bits'] a.foto:hover { box-shadow: 7px 7px 0 var(--enlace); }
+[data-estilo='bits'] :is(.tomo, .foto) img { filter: none; }
+[data-estilo='bits'] :is(.tomo img, .tapa) { border-radius: 0; border: 3px solid var(--tinta); }
+[data-estilo='bits'] .tomo::after { border-radius: 0; background: var(--enlace); box-shadow: none; }
+[data-estilo='bits'] .libros .titulo { font: 400 1.5rem/1.15 var(--sans); }
+[data-estilo='bits'] .libros .sub { font-size: 1.2rem; line-height: 1.2; }
+[data-estilo='bits'] .tapa { font: 400 .8rem/1.8 var(--serif); }
+[data-estilo='bits'] .doi { font-size: 1.14rem; }
+[data-estilo='bits'] a, [data-estilo='bits'] a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 960px) {
+  [data-estilo='bits'] .menu { font-size: 1.5rem; }
+}
+@media (max-width: 680px) {
+  [data-estilo='bits'] .portada { grid-template-columns: minmax(0, 1fr); }
+  [data-estilo='bits'] .marca { font-size: .56rem; }
+  [data-estilo='bits'] .barra .caja { gap: 8px; }
+  [data-estilo='bits'] .mandos { margin-left: auto; margin-right: -8px; gap: 0; }
+  [data-estilo='bits'] .mando { min-width: 35px; }
+}
+@media print { #campo, [data-estilo='bits'] body::after { display: none; } }
