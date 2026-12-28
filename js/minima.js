@@ -31,7 +31,7 @@
     if (enBits()) delete raiz.dataset.estilo; else raiz.dataset.estilo = 'bits';
     guarda('estilo', enBits() ? 'bits' : 'sencillo'); rotulos(); efectos();
   });
-  $('#menuBtn').addEventListener('click', function () { this.setAttribute('aria-expanded', $('.menu').classList.toggle('abre')); });
+  $('#menuBtn').addEventListener('click', function () { this.setAttribute('aria-expanded', $('.menu').classList.toggle('abierto')); });
   var botones = todos('.vistas button');
   function ver(v) {
     botones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); });
@@ -55,5 +55,6 @@
     var ojo = new IntersectionObserver(function (l) { l.forEach(function (i) { i.target.classList.toggle('vivo', i.isIntersecting); }); }, { rootMargin: '-38% 0px -38% 0px' });
     todos('.tomo img, .foto img').forEach(function (i) { ojo.observe(i); });
   }
+  document.addEventListener('touchstart', function () { /* el iPhone solo marca lo pulsado si la página escucha el toque */ }, { passive: true });
   rotulos(); efectos();
 })();
