@@ -11,6 +11,7 @@
   --sans: 'Inter Web', Inter, 'Segoe UI', system-ui, sans-serif;
   --serif: var(--sans);
   --lado: clamp(22px, 5vw, 48px);
+  --ancho: 920px;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -37,8 +38,10 @@ a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--enlace); outline-offset: 3px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 ul { list-style: none; padding: 0; }
-.caja { width: 100%; max-width: calc(920px + 2 * var(--lado)); margin-inline: auto; padding-inline: var(--lado); }
+.caja { width: 100%; max-width: calc(var(--ancho) + 2 * var(--lado)); margin-inline: auto; padding-inline: var(--lado); }
 .saltar { position: absolute; left: -999px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#fondo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .saltar:focus { left: 12px; top: 12px; background: var(--fondo); padding: 8px 14px; z-index: 30; }
 main { flex: 1; }
 
@@ -81,8 +84,8 @@ summary::-webkit-details-marker { display: none; }
 .mas summary, .abre { font-size: .88rem; font-weight: 600; }
 .mas summary { display: inline-block; padding: 12px 0; }
 .mas summary::after, .abre::after { content: '+'; display: inline-block; width: 1em; margin-left: .3em; font-weight: 500; text-align: center; }
-details[open] > summary :is(.abre)::after, .mas[open] summary::after { content: '–'; }
-summary:hover :is(.titulo, .abre), .mas summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+details[open] > summary::after { content: '–'; }
+summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .mas div p:first-of-type { margin-top: 0; }
 
 /* Páginas */
@@ -115,34 +118,28 @@ section > .caja > h3 { margin-top: 22px; }
 .en-curso .que { grid-column: 2; }
 .bases > li { grid-template-columns: minmax(0, 1fr); padding-block: 13px; }
 
-/* Datos: una línea por base, sin colores; todo lo demás, detrás de «Más» */
-.bases > .base { display: block; padding: 0; border-top: 1px solid var(--linea); }
-.base summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; padding-block: 15px; }
-.abre { padding-top: 2px; }
-.cifras { font-weight: 500; font-size: .88rem; font-variant-numeric: tabular-nums; }
-.cifras i { font-style: normal; white-space: nowrap; }
-.base .lados { margin-top: 4px; font-size: .88rem; }
-.base .pronto { opacity: 1; font-weight: 400; }
-.dentro-base { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 18px 34px; font-size: .92rem; line-height: 1.55; }
-.dentro-base h4 { font-size: .92rem; font-weight: 700; margin-bottom: 6px; }
-.dentro-base h5 { font-size: .86rem; font-weight: 600; color: var(--suave); }
-.dentro-base section { padding: 0; }
-.dentro-base p { max-width: 68ch; }
-.grupos { columns: 2 240px; column-gap: 40px; }
-.grupos > div { break-inside: avoid; padding-bottom: 16px; }
-.grupos li { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(46%); gap: 14px; padding: 3px 0; line-height: 1.4; }
-.grupos li span:last-child { color: var(--suave); text-align: right; }
-.pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }
-.reparto { height: 6px; margin-block: 8px; background: var(--linea); }
-.reparto i { display: block; height: 100%; background: var(--tinta); }
-.reparto-t { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; margin-bottom: 6px; }
-.rodillo { overflow-x: auto; }
-.cober { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.cober :is(th, td) { padding: 4px 0 4px clamp(8px, 2.6vw, 28px); text-align: right; font-weight: 400; }
-.cober thead th { color: var(--suave); }
-.cober tbody th { text-align: left; padding-left: 0; line-height: 1.3; }
-.modulos li { padding-block: 4px; }
-.pronto { color: var(--suave); opacity: .62; }
+/* Datos: dibujo, nombre y enlaces a la vista; detrás de «Más», un texto corto y cuatro líneas. Sin colores (Juan, 28-dic-2026) */
+.trazo { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.aviso { margin-top: 6px; color: var(--suave); font-size: .88rem; }
+.bases > .base { position: relative; grid-template-columns: 26px minmax(0, 1fr); gap: 0 20px; padding-block: 18px; border-top: 1px solid var(--linea); }
+.icono { width: 26px; height: 26px; margin-top: 1px; }
+.base .titulo { display: block; padding-right: 84px; cursor: pointer; }
+.base .lados { margin-top: 9px; gap: 6px 22px; font-size: .88rem; }
+.base .lados > * { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; text-decoration: none; }
+.base .lados > a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.sello { width: 16px; height: 16px; fill: currentColor; }
+.sello.trazo { fill: none; stroke-width: 2; }
+.sello.zenodo { width: 44px; }
+.zenodo + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.base details { grid-column: 2; }
+.base summary { position: absolute; top: 12px; right: 0; padding: 7px 0 7px 14px; }
+.dentro { padding-block: 16px 10px; font-size: .95rem; line-height: 1.6; }
+.dentro p { max-width: 66ch; }
+.dentro dl { margin-top: 16px; }
+.dentro dl > div { display: grid; grid-template-columns: 108px minmax(0, 62ch); gap: 0 18px; padding-block: 4px; }
+.dentro dt { font-weight: 600; }
+.dentro dd { margin: 0; color: var(--suave); }
+.pronto { color: var(--suave); opacity: .75; }
 .lugar { color: var(--suave); margin-left: 8px; }
 .densa > li { padding-block: 4px; }
 .densa > li.ini:not(:first-child) { padding-top: 24px; }
@@ -211,12 +208,13 @@ footer p { margin-right: auto; }
   .tarjeta { display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 36vw, 220px); gap: 20px; align-items: start; }
   .yo { margin-top: 4px; }
   .bio { font-size: 1rem; line-height: inherit; }
-  .pares { grid-template-columns: minmax(0, 1fr); }
-  .cober { font-size: .8rem; }
-  .cober :is(th, td) { padding-left: 7px; }
   .filas > li { grid-template-columns: minmax(0, 1fr); }
   .filas .cuando:empty { display: none; }
   .en-curso .que { grid-column: 1; }
+  .bases > .base { gap: 0 14px; }
+  .base .titulo { padding-right: 78px; }
+  .dentro { margin-left: -40px; }
+  .dentro dl > div { grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; }
   .visores { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
 @media (max-width: 400px) {
@@ -226,8 +224,6 @@ footer p { margin-right: auto; }
   .perfiles { gap: 0; }
   .perfiles a { min-width: 36px; }
   .portada h1 { font-size: 1.55rem; }
-  .cober { font-size: .72rem; letter-spacing: -.02em; }
-  .cober :is(th, td) { padding-left: 4px; }
   .inicio .marca { display: none; }
 }
 @media (max-width: 600px) { .libros { --alto: 400px; grid-template-columns: minmax(0, 1fr); gap: 56px; } }

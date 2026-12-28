@@ -1,10 +1,11 @@
-/* Idioma, día y noche, modo de 8 bits, menú del móvil, vistas de Publicaciones y efectos de los libros. */
+/* Idioma, día y noche, modo de 8 bits, fondo de Datos y Data Explorers, menú del móvil, vistas de Publicaciones y efectos de los libros. */
 (function () {
   'use strict';
-  var raiz = document.documentElement, BITS = document.currentScript.dataset.bits;
+  var raiz = document.documentElement, GUION = document.currentScript.dataset;
   function $(s) { return document.querySelector(s); }
   function todos(s) { return [].slice.call(document.querySelectorAll(s)); }
-  function guarda(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* navegación privada */ } }
+  /* El idioma se recuerda entre visitas; la noche y los 8 bits, solo mientras dura la pestaña */
+  function guarda(k, v) { try { (k === 'lang' ? localStorage : sessionStorage).setItem(k, v); } catch (e) { /* navegación privada */ } }
   function enBits() { return raiz.dataset.estilo === 'bits'; }
   function rotulo(b, s) { b.setAttribute('aria-label', s); b.title = s; }
   function rotulos() {
@@ -15,17 +16,25 @@
     rotulo($('#bitsBtn'), enBits() ? (es ? 'Volver a la versión sencilla' : 'Back to the simple version') : (es ? 'Ver en 8 bits' : 'See it in 8 bits'));
     $('#bitsBtn').setAttribute('aria-pressed', enBits());
   }
-  function efectos() {
-    if (!enBits()) { if (window.Bits) window.Bits.quita(); return; }
-    if (window.Bits) { window.Bits.pon(); return; }
+  /* Cada efecto se descarga una sola vez, la primera que hace falta */
+  var pedidos = {};
+  function efecto(nombre, src, toca) {
+    if (window[nombre]) { window[nombre][toca() ? 'pon' : 'quita'](); return; }
+    if (!toca() || pedidos[nombre]) return;
+    pedidos[nombre] = true;
     var s = document.createElement('script');
-    s.src = BITS; s.onload = function () { if (enBits()) window.Bits.pon(); };
+    s.src = src; s.onload = function () { if (toca()) window[nombre].pon(); };
     document.body.appendChild(s);
   }
+  function conFondo() {
+    return !enBits() && !!document.body.dataset.fondo && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function efectos() { efecto('Bits', GUION.bits, enBits); efecto('Fondo', GUION.fondo, conFondo); }
   $('#langBtn').addEventListener('click', function () { raiz.lang = raiz.lang === 'en' ? 'es' : 'en'; guarda('lang', raiz.lang); rotulos(); });
   $('#temaBtn').addEventListener('click', function () {
-    raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark'; guarda('viva-tema', raiz.dataset.theme);
+    raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark'; guarda('tema', raiz.dataset.theme);
     if (window.Bits) window.Bits.colores();
+    if (window.Fondo) window.Fondo.colores();
   });
   $('#bitsBtn').addEventListener('click', function () {
     if (enBits()) delete raiz.dataset.estilo; else raiz.dataset.estilo = 'bits';
@@ -39,6 +48,11 @@
   }
   botones.forEach(function (b) { b.addEventListener('click', function () { ver(b.dataset.v); history.replaceState(null, '', '#' + b.dataset.v); }); });
   if (botones.some(function (b) { return '#' + b.dataset.v === location.hash; })) ver(location.hash.slice(1));
+
+  /* Datos: el título también abre y cierra su «Más» */
+  todos('.base').forEach(function (b) {
+    b.querySelector('.titulo').addEventListener('click', function () { var d = b.querySelector('details'); d.open = !d.open; });
+  });
 
   /* Libros: la cubierta se inclina hacia el cursor, con un brillo que lo sigue */
   todos('.cubierta').forEach(function (c) {
