@@ -72,7 +72,7 @@ main { flex: 1; }
 .perfiles .cv { padding-inline: 11px; }
 .perfiles a:is(:hover, :focus-visible, :active) { outline: 2px solid var(--tinta); outline-offset: -3px; }
 .logo { width: 20px; height: 20px; }
-.yo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 16px; }
+.yo { width: 100%; aspect-ratio: 4 / 5; background: var(--fondo); object-fit: cover; margin-top: 16px; }
 .bio { padding-top: 3px; font-size: .97rem; line-height: 1.66; }
 .bio b { font-weight: 600; }
 .bio p { margin-top: 1em; }

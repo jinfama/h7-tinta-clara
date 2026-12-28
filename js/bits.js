@@ -4,7 +4,7 @@ window.Bits = (function () {
   'use strict';
   var raiz = document.documentElement, azar = Math.random, G = 12;
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var c, x, W, H, est = [], rastro = [], part = [], pal = [], puesto = false, giro = 0, ux = null, uy = null, k = 0;
+  var c, x, W, H, col = 0, est = [], rastro = [], part = [], pal = [], puesto = false, giro = 0, ux = null, uy = null, k = 0;
 
   function colores() {
     var e = getComputedStyle(raiz);
@@ -12,6 +12,8 @@ window.Bits = (function () {
   }
   function medida() {
     W = c.width = innerWidth; H = c.height = innerHeight;
+    /* Datos y Data Explorers: el rastro casi no se ve al cruzar la columna de texto, como las gráficas de js/fondo.js */
+    col = document.body.dataset.fondo ? document.querySelector('main .caja').clientWidth / 2 - 20 : 0;
     est = [];
     for (var i = Math.round(W * H / 15000); i--;) est.push({ x: azar() * W, y: azar() * H, n: i % 3, f: azar() * 6.3 });
   }
@@ -27,7 +29,7 @@ window.Bits = (function () {
     }
     for (i = rastro.length; i--;) {
       e = rastro[i]; e.l -= .025;
-      if (e.l <= 0) rastro.splice(i, 1); else cuadro(e.x * G + 1, e.y * G + 1, G - 2, pal[e.c], e.l * .6);
+      if (e.l <= 0) rastro.splice(i, 1); else cuadro(e.x * G + 1, e.y * G + 1, G - 2, pal[e.c], e.l * (Math.abs(e.x * G - W / 2) < col ? .1 : .6));
     }
     for (i = part.length; i--;) {
       e = part[i]; e.x += e.vx; e.y += e.vy; e.vy += .28; e.l -= .018;

@@ -82,6 +82,8 @@ html[data-estilo='bits'] { background: var(--fondo); }
   [data-estilo='bits'] .inicio footer { padding-block: 10px 14px; }
 }
 
+/* Datos y Data Explorers: columna algo más estrecha, para que las gráficas de píxeles tengan margen donde verse */
+[data-estilo='bits'] body[data-fondo] { --ancho: clamp(920px, 72vw, 1400px); }
 [data-estilo='bits'] .foto { border-radius: 0; border: 3px solid var(--tinta); box-shadow: 7px 7px 0 var(--linea); }
 [data-estilo='bits'] a.foto:hover { box-shadow: 7px 7px 0 var(--enlace); }
 [data-estilo='bits'] :is(.tomo, .foto) img { filter: none; }

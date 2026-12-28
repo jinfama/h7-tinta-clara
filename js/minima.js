@@ -27,7 +27,7 @@
     document.body.appendChild(s);
   }
   function conFondo() {
-    return !enBits() && !!document.body.dataset.fondo && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return !!document.body.dataset.fondo && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function efectos() { efecto('Bits', GUION.bits, enBits); efecto('Fondo', GUION.fondo, conFondo); }
   $('#langBtn').addEventListener('click', function () { raiz.lang = raiz.lang === 'en' ? 'es' : 'en'; guarda('lang', raiz.lang); rotulos(); });
