@@ -1,4 +1,4 @@
-/* Idioma, día y noche, modo de 8 bits, fondo de Datos y Data Explorers, menú del móvil, vistas de Publicaciones y efectos de los libros. */
+/* Idioma, día y noche, modo de 8 bits, fondo de Datos, Data Explorers e IA Lab, título del IA Lab, menú del móvil, vistas de Publicaciones y efectos de los libros. */
 (function () {
   'use strict';
   var raiz = document.documentElement, GUION = document.currentScript.dataset;
@@ -48,6 +48,49 @@
   }
   botones.forEach(function (b) { b.addEventListener('click', function () { ver(b.dataset.v); history.replaceState(null, '', '#' + b.dataset.v); }); });
   if (botones.some(function (b) { return '#' + b.dataset.v === location.hash; })) ver(location.hash.slice(1));
+
+  /* IA Lab: el título se descifra al entrar, al tocarlo y al cambiar de idioma o de estilo; con el cursor, cambian las letras por las que pasa y sale
+     una señal hacia la red del fondo (Juan, 29-dic-2026). El lector de pantalla lee siempre el nombre entero. */
+  todos('h1.cifrado').forEach(function (h) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SIG = '01<>/+*#%&=', FINOS = '|/:1\\', letras = [], reloj = 0, ultima = 0;
+    h.dataset.gira = '1';                              /* que js/bits.js no lo descifre a la vez */
+    [].forEach.call(h.children, function (s) {
+      var nombre = s.textContent, vista = document.createElement('span');
+      s.innerHTML = '<span class="oculto"></span>'; s.firstChild.textContent = nombre;
+      vista.setAttribute('aria-hidden', 'true'); s.appendChild(vista);
+      nombre.split('').forEach(function (l, i) {
+        var e = document.createElement('span'); e.className = 'letra'; e.textContent = l; vista.appendChild(e);
+        if (l.trim()) letras.push({ e: e, l: l, i: i, hasta: 0 });
+      });
+    });
+    function gira() {
+      var t = performance.now(), queda = false;
+      letras.forEach(function (q) {
+        if (t < q.hasta) { queda = true; var s = q.l === 'I' ? FINOS : SIG; q.e.textContent = s[Math.random() * s.length | 0]; return; }
+        if (q.hasta) { q.hasta = 0; q.e.textContent = q.l; q.e.style.width = ''; q.e.classList.remove('gira'); }
+      });
+      if (!queda) { clearInterval(reloj); reloj = 0; }
+    }
+    function cambia(q, ms) {
+      if (!q.hasta) { q.e.style.width = q.e.getBoundingClientRect().width + 'px'; q.e.classList.add('gira'); }   /* el ancho no baila */
+      q.hasta = Math.max(q.hasta, performance.now() + ms);
+      if (!reloj) reloj = setInterval(gira, 55);
+    }
+    function entero() { letras.forEach(function (q) { if (q.e.offsetWidth) cambia(q, 450 + q.i * 170); }); gira(); }
+    h.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      letras.forEach(function (q) {
+        var r = q.e.getBoundingClientRect();
+        if (!r.width || e.clientX < r.left - 6 || e.clientX > r.right + 6) return;
+        if (!q.hasta) { cambia(q, 520); gira(); } else cambia(q, 520);
+        if (window.Fondo && window.Fondo.chispa && e.timeStamp - ultima > 450) { ultima = e.timeStamp; window.Fondo.chispa(e.clientX, e.clientY, 1); }
+      });
+    });
+    h.addEventListener('click', entero);
+    [$('#langBtn'), $('#bitsBtn')].forEach(function (b) { b.addEventListener('click', entero); });
+    entero();
+  });
 
   /* Datos: el título también abre y cierra su «Más» */
   todos('.base').forEach(function (b) {

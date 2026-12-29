@@ -94,6 +94,9 @@ h1 { font: 700 2.05rem/1.15 var(--serif); letter-spacing: -.035em; }
 h2 { font: 700 1.3rem/1.25 var(--serif); letter-spacing: -.022em; }
 h3 { font: 700 1.08rem/1.35 var(--serif); letter-spacing: -.015em; }
 .cab .lados { margin-top: 16px; }
+.cifrado { width: fit-content; cursor: default; }
+.letra { display: inline-block; white-space: pre; text-align: center; transition: color .25s; }
+.letra.gira { color: var(--suave); font-size: .8em; }   /* así ningún signo pisa al de al lado */
 .cab p { margin-top: 14px; color: var(--suave); max-width: 68ch; }
 section { padding-block: 28px 36px; }
 section:last-child { padding-bottom: 88px; }
